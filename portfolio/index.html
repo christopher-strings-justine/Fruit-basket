@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>yourname@homelab</title>
+<meta name="description" content="Portfolio and self-hosted server dashboard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ambient background blobs -->
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+<div class="glow glow-c" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav-logo" href="#top">
+    <span id="nav-handle">yourname@homelab</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#about">about</a>
+    <a href="#stack">stack</a>
+    <a href="#projects">projects</a>
+    <a href="#contact">contact</a>
+  </nav>
+  <div class="nav-actions">
+    <span class="status-pill"><span class="dot"></span>server online</span>
+    <button id="login-open" class="btn btn-ghost">Server Login</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ───────────── HERO ───────────── -->
+  <section class="hero">
+    <div class="fetch-card" id="fetch-card">
+      <div class="fetch-card-head">
+        <span class="fetch-dot r"></span><span class="fetch-dot y"></span><span class="fetch-dot g"></span>
+        <span class="fetch-card-title">fetch --user</span>
+      </div>
+      <!-- Updated fetch-body structure for side-by-side layout -->
+      <!-- Updated fetch-body layout with image on the LEFT -->
+      <div class="fetch-card-body" id="fetch-body">
+        
+        <!-- Left side: image wrapper -->
+        <div class="fetch-avatar-wrap">
+          <img src="profile.png" alt="Profile Image" class="fetch-avatar" />
+        </div>
+
+        <!-- Right side: text lines -->
+        <div class="fetch-lines" id="fetch-lines">
+          <!-- populated by script.js, typed line by line -->
+        </div>
+
+      </div>
+    </div>
+
+    <h1 class="hero-name" id="hero-name">Your Name</h1>
+    <p class="hero-tagline" id="hero-tagline">I build and run my own infrastructure — then put it on the internet.</p>
+
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View projects</a>
+      <button id="login-open-2" class="btn btn-outline">Server login →</button>
+    </div>
+  </section>
+
+  <!-- ───────────── ABOUT ───────────── -->
+  <section class="section" id="about">
+    <div class="section-head">
+      <span class="eyebrow">~/about</span>
+      <h2>About</h2>
+    </div>
+    <p class="about-text" id="about-text">Bio goes here.</p>
+  </section>
+
+  <!-- ───────────── STACK ───────────── -->
+  <section class="section" id="stack">
+    <div class="section-head">
+      <span class="eyebrow">~/stack</span>
+      <h2>What I run</h2>
+    </div>
+    <div class="stack-grid" id="stack-grid"></div>
+  </section>
+
+  <!-- ───────────── PROJECTS ───────────── -->
+  <section class="section" id="projects">
+    <div class="section-head">
+      <span class="eyebrow">~/projects</span>
+      <h2>Selected work</h2>
+    </div>
+    <div class="project-grid" id="project-grid"></div>
+  </section>
+
+  <!-- ───────────── CONTACT ───────────── -->
+  <section class="section" id="contact">
+    <div class="section-head">
+      <span class="eyebrow">~/contact</span>
+      <h2>Get in touch</h2>
+    </div>
+    <div class="socials" id="socials"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span id="footer-handle">yourname@homelab</span>
+  <span class="footer-sep">·</span>
+  <span>built with hyprland-inspired design</span>
+</footer>
+
+<!-- ───────────── LOGIN MODAL ───────────── -->
+<div class="modal-backdrop" id="login-backdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="fetch-card-head">
+      <span class="fetch-dot r"></span><span class="fetch-dot y"></span><span class="fetch-dot g"></span>
+      <span class="fetch-card-title">ssh://homelab</span>
+      <button class="modal-close" id="login-close" aria-label="Close">✕</button>
+    </div>
+    <form id="login-form" class="login-form">
+      <h3 id="login-title">Server login</h3>
+      <p class="login-note">Authenticates the dashboard view in this browser only. See README before wiring this to anything real.</p>
+      <label>
+        Username
+        <input type="text" id="login-user" autocomplete="username" required>
+      </label>
+      <label>
+        Password
+        <input type="password" id="login-pass" autocomplete="current-password" required>
+      </label>
+      <p class="login-error" id="login-error" hidden>Invalid username or password.</p>
+      <button type="submit" class="btn btn-primary login-submit">Connect</button>
+    </form>
+  </div>
+</div>
+
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

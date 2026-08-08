@@ -1,0 +1,69 @@
+.dash-main {
+  position: relative;
+  z-index: 1;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 7vh 6vw 10vh;
+}
+
+.dash-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+.dash-head h1 {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  margin: 6px 0 8px;
+}
+.dash-sub { color: var(--muted); margin: 0; max-width: 52ch; }
+
+.widget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  min-height: 220px;
+}
+
+.widget-empty {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--panel-border);
+  border-radius: var(--radius);
+  padding: 60px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+.widget-empty p { margin: 0 0 8px; }
+.widget-empty-sub { font-size: 0.85rem; }
+.widget-empty code {
+  font-family: var(--font-mono);
+  background: rgba(255,255,255,0.05);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.widget-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 18px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.widget-card h4 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1rem; }
+.widget-card p { margin: 0; color: var(--muted); font-size: 0.85rem; }
+.widget-remove {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.widget-remove:hover { color: var(--pink); }

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>homelab dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="nav-logo" href="index.html">
+    <span id="nav-handle">yourname@homelab</span>
+  </a>
+  <div class="nav-actions">
+    <span class="status-pill"><span class="dot"></span>server online</span>
+    <button id="logout" class="btn btn-ghost">Log out</button>
+  </div>
+</header>
+
+<main class="dash-main">
+  <div class="dash-head">
+    <div>
+      <span class="eyebrow">~/dashboard</span>
+      <h1>Widgets</h1>
+      <p class="dash-sub">This is the empty shell for your NAS dashboard. Add widget components here later.</p>
+    </div>
+    <button class="btn btn-primary" id="add-widget">+ Add widget</button>
+  </div>
+
+  <div class="widget-grid" id="widget-grid">
+    <div class="widget-empty" id="widget-empty">
+      <p>No widgets yet.</p>
+      <p class="widget-empty-sub">Click <b>+ Add widget</b>, or drop a new component into <code>widgets/</code> and register it in <code>dashboard.js</code>.</p>
+    </div>
+  </div>
+</main>
+
+<script src="content.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
