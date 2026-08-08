@@ -1,0 +1,38 @@
+services:
+  caddy:
+    image: caddy:latest
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./portfolio:/var/www/portfolio:ro
+    depends_on:
+      - navidrome
+      - jellyfin
+
+  navidrome:
+    image: deluan/navidrome:latest
+    container_name: navidrome
+    restart: unless-stopped
+    environment:
+      ND_BASEURL: "/navidrome"
+    volumes:
+      - ./mediaserver/navidrome:/data
+      - ~/Music:/music:ro
+
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    environment:
+      JELLYFIN_PublishedServerUrl: "/jellyfin"
+    ports:
+      - "8096:8096"
+    volumes:
+      - ./mediaserver/jellyfin/config:/config
+      - ./mediaserver/jellyfin/cache:/cache
+      - ~/Music:/media/music:ro
+      - ~/Videos:/media/videos:ro
+  

@@ -1,0 +1,17 @@
+:80 {
+    # Navidrome Proxy
+    handle /navidrome* {
+        reverse_proxy navidrome:4533
+    }
+
+    # Jellyfin Proxy
+    handle /jellyfin* {
+        reverse_proxy jellyfin:8096
+    }
+
+    # Portfolio Homepage
+    handle {
+        root * /var/www/portfolio
+        file_server
+    }
+}
