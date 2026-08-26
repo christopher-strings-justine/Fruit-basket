@@ -1,139 +1,299 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>yourname@homelab</title>
-<meta name="description" content="Portfolio and self-hosted server dashboard.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christopher@homelab</title>
+  <meta name="description" content="Christopher — Self-hosting enthusiast, Arch Linux & Hyprland user. Portfolio and homelab dashboard.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ambient background blobs -->
-<div class="glow glow-a" aria-hidden="true"></div>
-<div class="glow glow-b" aria-hidden="true"></div>
-<div class="glow glow-c" aria-hidden="true"></div>
-<div class="grid-overlay" aria-hidden="true"></div>
+<!-- FIXED BACKGROUND LAYERS (ordered: pattern → glow → grain on top) -->
+<div class="bg-pattern" aria-hidden="true"></div>
+<div class="bg-top-gradient" aria-hidden="true"></div>
+<div class="grain-overlay" aria-hidden="true"></div>
 
-<header class="nav">
-  <a class="nav-logo" href="#top">
-    <span id="nav-handle">yourname@homelab</span>
+<!-- NAV -->
+<header class="nav" id="top">
+  <a class="nav-brand" href="#top">
+    <span class="nav-logo" aria-hidden="true">H</span>
+    <span id="nav-handle">christopher@homelab</span>
   </a>
-  <nav class="nav-links">
+  <nav class="nav-links" aria-label="Main navigation">
     <a href="#about">about</a>
     <a href="#stack">stack</a>
     <a href="#projects">projects</a>
     <a href="#contact">contact</a>
   </nav>
-  <div class="nav-actions">
-    <span class="status-pill"><span class="dot"></span>server online</span>
-    <button id="login-open" class="btn btn-ghost">Server Login</button>
+  <div class="nav-end">
+    <span class="status-pill">
+      <span class="pulse-dot"></span>
+      online
+    </span>
+    <button id="login-open" class="btn btn-pill">SSH Login</button>
   </div>
 </header>
 
-<main id="top">
+<!-- ════════════════════════════════════════════════════════
+     HERO — full viewport, centered (like hyprland hero)
+═════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero-section">
 
-  <!-- ───────────── HERO ───────────── -->
-  <section class="hero">
-    <div class="fetch-card" id="fetch-card">
-      <div class="fetch-card-head">
-        <span class="fetch-dot r"></span><span class="fetch-dot y"></span><span class="fetch-dot g"></span>
-        <span class="fetch-card-title">fetch --user</span>
-      </div>
-      <!-- Updated fetch-body structure for side-by-side layout -->
-      <!-- Updated fetch-body layout with image on the LEFT -->
-      <div class="fetch-card-body" id="fetch-body">
-        
-        <!-- Left side: image wrapper -->
-        <div class="fetch-avatar-wrap">
-          <img src="profile.png" alt="Profile Image" class="fetch-avatar" />
+  <!-- TILING WORKSPACE BACKGROUND — HeroBackground.svelte -->
+  <div class="hero-bg" aria-hidden="true" id="hero-bg">
+    <!-- Populated by JS -->
+    <div class="hero-top-light"></div>
+  </div>
+
+  <!-- HERO CONTENT -->
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <span class="mono-tag">$ fastfetch --user christopher</span>
+    </div>
+
+    <h1 class="hero-title">
+      Self-hosting<br>
+      <span class="hero-title-gradient">with the looks</span>
+    </h1>
+
+    <p class="hero-sub">
+      Arch Linux · Hyprland · Neovim — running a full homelab
+      stack, self-hosted, containerised, and always online.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary" id="hero-view-btn">View Projects</a>
+      <button id="login-open-2" class="btn btn-outline">Server Login →</button>
+    </div>
+
+    <!-- Fastfetch terminal window -->
+    <div class="hero-fetch-wrap">
+      <div class="fetch-window">
+        <div class="fetch-titlebar">
+          <span class="wm-dot wm-red"></span>
+          <span class="wm-dot wm-yellow"></span>
+          <span class="wm-dot wm-green"></span>
+          <span class="fetch-title-text">fastfetch — christopher@homelab</span>
         </div>
-
-        <!-- Right side: text lines -->
-        <div class="fetch-lines" id="fetch-lines">
-          <!-- populated by script.js, typed line by line -->
+        <div class="fetch-body">
+          <pre class="fetch-ascii" aria-hidden="true">    /\
+   /  \
+  /\   \
+ /  \/  \
+/___\/__\</pre>
+          <div class="fetch-info" id="fetch-lines"></div>
         </div>
-
+        <!-- terminal color palette row like fastfetch -->
+        <div class="fetch-palette" aria-hidden="true">
+          <div class="fetch-swatch" style="background:#000"></div>
+          <div class="fetch-swatch" style="background:#cc0000"></div>
+          <div class="fetch-swatch" style="background:#4e9a06"></div>
+          <div class="fetch-swatch" style="background:#c4a000"></div>
+          <div class="fetch-swatch" style="background:#3465a4"></div>
+          <div class="fetch-swatch" style="background:#75507b"></div>
+          <div class="fetch-swatch" style="background:#06989a"></div>
+          <div class="fetch-swatch" style="background:#d3d7cf"></div>
+          <div class="fetch-swatch" style="background:#555"></div>
+          <div class="fetch-swatch" style="background:#ef2929"></div>
+          <div class="fetch-swatch" style="background:#8ae234"></div>
+          <div class="fetch-swatch" style="background:#fce94f"></div>
+          <div class="fetch-swatch" style="background:#729fcf"></div>
+          <div class="fetch-swatch" style="background:#ad7fa8"></div>
+          <div class="fetch-swatch" style="background:#34e2e2"></div>
+          <div class="fetch-swatch" style="background:#eee"></div>
+        </div>
       </div>
     </div>
+  </div>
 
-    <h1 class="hero-name" id="hero-name">Your Name</h1>
-    <p class="hero-tagline" id="hero-tagline">I build and run my own infrastructure — then put it on the internet.</p>
+  <!-- scroll indicator -->
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
 
-    <div class="hero-actions">
-      <a href="#projects" class="btn btn-primary">View projects</a>
-      <button id="login-open-2" class="btn btn-outline">Server login →</button>
+<!-- ════════════════════════════════════════════════════════
+     ABOUT
+═════════════════════════════════════════════════════ -->
+<section class="section" id="about">
+  <div class="section-divider"></div>
+  <div class="section-inner">
+    <div class="about-layout">
+      <div class="fade-in">
+        <div class="section-pre">~/about</div>
+        <h2 class="section-title">Who I am</h2>
+        <p class="about-text" id="about-text">Loading…</p>
+      </div>
+      <!-- second fetch block with system info -->
+      <div class="about-fetch-block fade-in">
+        <div class="fetch-titlebar">
+          <span class="wm-dot wm-red"></span>
+          <span class="wm-dot wm-yellow"></span>
+          <span class="wm-dot wm-green"></span>
+          <span class="fetch-title-text">neofetch — system info</span>
+        </div>
+        <div class="fetch-body" style="flex-direction:column; gap:6px; padding:20px 22px 22px">
+          <div class="fi" style="animation-delay:0.1s"><span class="fi-key">OS</span><span class="fi-sep">~</span><span class="fi-val">Arch Linux x86_64</span></div>
+          <div class="fi" style="animation-delay:0.2s"><span class="fi-key">WM</span><span class="fi-sep">~</span><span class="fi-val">Hyprland (Wayland)</span></div>
+          <div class="fi" style="animation-delay:0.3s"><span class="fi-key">Shell</span><span class="fi-sep">~</span><span class="fi-val">zsh / fish</span></div>
+          <div class="fi" style="animation-delay:0.4s"><span class="fi-key">Editor</span><span class="fi-sep">~</span><span class="fi-val">Neovim</span></div>
+          <div class="fi" style="animation-delay:0.5s"><span class="fi-key">Terminal</span><span class="fi-sep">~</span><span class="fi-val">Kitty / Alacritty</span></div>
+          <div class="fi" style="animation-delay:0.6s"><span class="fi-key">Bar</span><span class="fi-sep">~</span><span class="fi-val">Waybar</span></div>
+          <div class="fi" style="animation-delay:0.7s"><span class="fi-key">Theme</span><span class="fi-sep">~</span><span class="fi-val">Catppuccin Mocha</span></div>
+          <div class="fi" style="animation-delay:0.8s"><span class="fi-key">Uptime</span><span class="fi-sep">~</span><span class="fi-val fi-online">● always on</span></div>
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ───────────── ABOUT ───────────── -->
-  <section class="section" id="about">
-    <div class="section-head">
-      <span class="eyebrow">~/about</span>
-      <h2>About</h2>
+<!-- ════════════════════════════════════════════════════════
+     STACK — Cards in Hyprland features-grid style
+═════════════════════════════════════════════════════ -->
+<section class="section stack-section" id="stack">
+  <div class="section-divider"></div>
+  <div class="section-inner">
+    <div class="fade-in">
+      <div class="section-pre">TLDR</div>
+      <h2 class="section-title-xl">What I run</h2>
     </div>
-    <p class="about-text" id="about-text">Bio goes here.</p>
-  </section>
 
-  <!-- ───────────── STACK ───────────── -->
-  <section class="section" id="stack">
-    <div class="section-head">
-      <span class="eyebrow">~/stack</span>
-      <h2>What I run</h2>
+    <!-- Big feature cards — Card.svelte style with mouse tracking -->
+    <div class="cards-grid-lg fade-in" id="feature-cards">
+
+      <div class="card card-cyan" data-card>
+        <div class="card-border-glow"></div>
+        <div class="card-gradient"></div>
+        <div class="card-inner">
+          <h2>Infra</h2>
+          <p>Docker-first containerisation. Kubernetes on bare metal. Every service isolated and reproducible.</p>
+        </div>
+      </div>
+
+      <div class="card card-purple" data-card>
+        <div class="card-border-glow"></div>
+        <div class="card-gradient"></div>
+        <div class="card-inner">
+          <h3>Services</h3>
+          <p>Self-hosted media, cloud storage, home automation — all behind a reverse proxy.</p>
+        </div>
+      </div>
+
+      <div class="card card-purple" data-card>
+        <div class="card-border-glow"></div>
+        <div class="card-gradient"></div>
+        <div class="card-inner">
+          <h3>Networking</h3>
+          <p>Nginx reverse proxy · Cloudflare Tunnel · WireGuard · Tailscale — always reachable, always secure.</p>
+        </div>
+      </div>
+
     </div>
-    <div class="stack-grid" id="stack-grid"></div>
-  </section>
 
-  <!-- ───────────── PROJECTS ───────────── -->
-  <section class="section" id="projects">
-    <div class="section-head">
-      <span class="eyebrow">~/projects</span>
-      <h2>Selected work</h2>
+    <!-- Badge grid below -->
+    <div class="stack-grid" id="stack-grid" style="margin-top: 40px"></div>
+
+    <!-- Inline feature links like FeaturesSlice footer -->
+    <div style="display:flex;flex-wrap:wrap;gap:28px;margin-top:48px;justify-content:center;" class="fade-in">
+      <span style="display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:700;font-size:1rem;">⊞ Dynamic tiling</span>
+      <span style="display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:700;font-size:1rem;">⌘ Global shortcuts</span>
+      <span style="display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:700;font-size:1rem;">⬡ IPC socket control</span>
+      <span style="display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:700;font-size:1rem;">✦ Special workspaces</span>
+      <span style="display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:700;font-size:1rem;">◈ Touchpad gestures</span>
     </div>
-    <div class="project-grid" id="project-grid"></div>
-  </section>
+  </div>
+</section>
 
-  <!-- ───────────── CONTACT ───────────── -->
-  <section class="section" id="contact">
-    <div class="section-head">
-      <span class="eyebrow">~/contact</span>
-      <h2>Get in touch</h2>
+<!-- ════════════════════════════════════════════════════════
+     PROJECTS — split layout like hypr.land config section
+═════════════════════════════════════════════════════ -->
+<section class="section" id="projects">
+  <div class="section-divider"></div>
+  <div class="section-inner">
+    <div class="projects-layout">
+      <div class="projects-left fade-in">
+        <div class="section-pre">~/projects</div>
+        <h2 class="section-title">Selected work</h2>
+        <p class="projects-sub">
+          Projects built, configured, and deployed on my homelab —
+          from container orchestration to self-hosted media stacks.
+        </p>
+        <ul class="projects-bullets">
+          <li><span class="bullet-icon">⬡</span> <span><strong>Docker-first</strong> — every service containerised</span></li>
+          <li><span class="bullet-icon">⬡</span> <span><strong>Nginx reverse-proxy</strong> — Cloudflare Tunnel exposed</span></li>
+          <li><span class="bullet-icon">⬡</span> <span><strong>WireGuard / Tailscale</strong> — secure remote access</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="display:inline-flex;">Get in touch</a>
+      </div>
+
+      <div class="fade-in">
+        <div class="code-window">
+          <div class="fetch-titlebar">
+            <span class="wm-dot wm-red"></span>
+            <span class="wm-dot wm-yellow"></span>
+            <span class="wm-dot wm-green"></span>
+            <span class="fetch-title-text">projects.conf</span>
+          </div>
+          <div class="code-body" id="project-grid"></div>
+        </div>
+      </div>
     </div>
-    <div class="socials" id="socials"></div>
-  </section>
+  </div>
+</section>
 
-</main>
+<!-- ════════════════════════════════════════════════════════
+     CONTACT
+═════════════════════════════════════════════════════ -->
+<section class="section" id="contact">
+  <div class="section-divider"></div>
+  <div class="section-inner contact-inner">
+    <div class="fade-in" style="text-align:center">
+      <div class="section-pre">~/contact</div>
+      <h2 class="section-title">Get in touch</h2>
+      <p class="contact-sub">Find me online or drop a message.</p>
+      <div class="socials" id="socials"></div>
+    </div>
+  </div>
+</section>
 
+<!-- FOOTER -->
 <footer class="site-footer">
-  <span id="footer-handle">yourname@homelab</span>
-  <span class="footer-sep">·</span>
-  <span>built with hyprland-inspired design</span>
+  <div class="footer-brand">
+    <span class="nav-logo" style="width:22px;height:22px;font-size:0.55rem;">H</span>
+    <span id="footer-handle">christopher@homelab</span>
+  </div>
+  <span>Arch<span class="footer-sep">·</span>Hyprland<span class="footer-sep">·</span>Neovim</span>
+  <span style="color:var(--muted)">Built with love &amp; rice</span>
 </footer>
 
-<!-- ───────────── LOGIN MODAL ───────────── -->
+<!-- LOGIN MODAL -->
 <div class="modal-backdrop" id="login-backdrop">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title">
-    <div class="fetch-card-head">
-      <span class="fetch-dot r"></span><span class="fetch-dot y"></span><span class="fetch-dot g"></span>
-      <span class="fetch-card-title">ssh://homelab</span>
-      <button class="modal-close" id="login-close" aria-label="Close">✕</button>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="fetch-titlebar">
+      <span class="wm-dot wm-red"></span>
+      <span class="wm-dot wm-yellow"></span>
+      <span class="wm-dot wm-green"></span>
+      <span class="fetch-title-text">ssh://homelab</span>
+      <button class="modal-close-btn" id="login-close" aria-label="Close">✕</button>
     </div>
     <form id="login-form" class="login-form">
-      <h3 id="login-title">Server login</h3>
-      <p class="login-note">Authenticates the dashboard view in this browser only. See README before wiring this to anything real.</p>
+      <h3 id="login-title">Server Login</h3>
+      <p class="login-note">Demo-only gate. See README before wiring to anything real.</p>
       <label>
-        Username
-        <input type="text" id="login-user" autocomplete="username" required>
+        <span>username</span>
+        <input type="text" id="login-user" autocomplete="username" required spellcheck="false">
       </label>
       <label>
-        Password
+        <span>password</span>
         <input type="password" id="login-pass" autocomplete="current-password" required>
       </label>
-      <p class="login-error" id="login-error" hidden>Invalid username or password.</p>
-      <button type="submit" class="btn btn-primary login-submit">Connect</button>
+      <p class="login-error" id="login-error" hidden>&#10060; Access denied.</p>
+      <button type="submit" class="btn btn-primary login-submit">Connect &rarr;</button>
     </form>
   </div>
 </div>
