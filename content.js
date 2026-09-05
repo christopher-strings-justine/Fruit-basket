@@ -30,38 +30,38 @@ const SITE_DATA = {
   // Skill badges — grouped so the grid has some structure.
   // Replace with whatever you actually run.
   stack: [
-    { group: "Infra", items: ["Docker","Kubernetes","SBC"] },
-    { group: "Services", items: ["Jellyfin", "Nextcloud", "Home Assistant", "Navidrome"] },
-    { group: "Networking", items: ["Nginx", "Cloudflare Tunnel", "WireGuard", "Tailscale"] },
-    { group: "Languages", items: ["Python", "Html Css", "shell"] },
+    { group: "Infra & Embedded", items: ["Docker", "Linux", "SBC", "ESP32", "Arduino"] },
+    { group: "Services", items: ["Jellyfin", "Nextcloud", "Navidrome", "Docker Compose"] },
+    { group: "Networking", items: ["Nginx", "Cloudflare Tunnel", "WireGuard", "Cisco Certified"] },
+    { group: "Languages", items: ["Python", "TypeScript", "Kotlin", "C/C++", "Bash"] },
   ],
 
   // Project / work cards
   projects: [
     {
-      title: "Project one",
-      description: "One or two lines on what this project does and why it exists.",
-      tags: ["Docker", "Self-hosted"],
+      title: "Unified Disaster Response System",
+      description: "Real-time full-stack disaster management and geographical tracking prototype submission integrating the NASA API.",
+      tags: ["TypeScript", "React", "Node.js"],
+      link: "https://github.com/christopher-strings-justine/Disaster",
+    },
+    {
+      title: "AI Smart Irrigation System",
+      description: "IoT irrigation system utilizing an ESP32 and live weather data, directly integrated with Google Gemini AI for crop-specific moisture thresholds.",
+      tags: ["ESP32", "IoT", "Gemini AI"],
       link: "#",
     },
     {
-      title: "Project Two",
-      description: "One or two lines on what this project does and why it exists.",
-      tags: ["Python", "Automation"],
-      link: "#",
-    },
-    {
-      title: "Project Three",
-      description: "One or two lines on what this project does and why it exists.",
-      tags: ["Networking"],
-      link: "#",
+      title: "Self-Hosted Infrastructure (Dionysus/my-home-server)",
+      description: "Containerized private server infrastructure hosting cloud storage, media delivery (Navidrome, Jellyfin), and automated backups.",
+      tags: ["Docker", "Linux", "Networking"],
+      link: "https://github.com/christopher-strings-justine/Dionysus",
     },
   ],
 
   socials: [
-    { label: "GitHub", href: "https://github.com/yourusername" },
-    { label: "Email", href: "mailto:you@example.com" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/yourusername" },
+    { label: "GitHub", href: "https://github.com/christopher-strings-justine" },
+    { label: "Email", href: "mailto:christopher.strings.justine@gmail.com" },
+    { label: "LinkedIn", href: "https://linkedin.com/in/christopher-justine" },
   ],
 
   // Demo-only credentials for the client-side login gate.
