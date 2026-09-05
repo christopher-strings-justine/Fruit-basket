@@ -60,8 +60,9 @@ const SITE_DATA = {
 
   socials: [
     { label: "GitHub", href: "https://github.com/christopher-strings-justine" },
-    { label: "Email", href: "mailto:christopher.strings.justine@gmail.com" },
     { label: "LinkedIn", href: "https://linkedin.com/in/christopher-justine" },
+    { label: "LeetCode", href: "https://leetcode.com/u/christopher_justine/" },
+    { label: "Email", href: "mailto:christopher.strings.justine@gmail.com" },
   ],
 
   // Demo-only credentials for the client-side login gate.
